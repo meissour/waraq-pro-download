@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وراق برو: برنامج حساب الطباعة للمكتبات والوراقات</title>
+<meta name="description" content="برنامج ويندوز كيقرا العداد ديال المكينات، وكيحسب المداخيل والمصاريف والربح الصافي. جربو فابور 7 أيام.">
+<meta property="og:title" content="وراق برو: شحال ربحتي اليوم؟">
+<meta property="og:description" content="برنامج واحد لكل المكينات ديالك. جربو فابور 7 أيام.">
+<meta property="og:image" content="https://meissour.github.io/waraq-pro-download/img/cover.jpg">
+<link rel="icon" href="img/logo.png">
+<style>
+@font-face{font-family:Cairo;font-weight:400;src:url(fonts/cairo-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
+@font-face{font-family:Cairo;font-weight:700;src:url(fonts/cairo-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
+@font-face{font-family:Cairo;font-weight:800;src:url(fonts/cairo-arabic-800-normal.woff2);unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
+@font-face{font-family:Cairo;font-weight:400;src:url(fonts/cairo-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Cairo;font-weight:700;src:url(fonts/cairo-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Cairo;font-weight:800;src:url(fonts/cairo-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+:root{color-scheme:light;--navy:#0d2a52;--deep:#081b38;--gold:#f3c04f;--paper:#f3f1ea;--ink:#14233c;--soft:#4c5a70;--green:#12803f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.75 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,p,ol,ul{margin:0}
+h2{font-size:clamp(27px,3.6vw,40px);font-weight:800;line-height:1.35;text-wrap:balance}
+h3{font-size:20px;font-weight:800}
+a{color:inherit}
+:focus-visible{outline:3px solid #2d7ff0;outline-offset:3px;border-radius:8px}
+.in{width:min(1180px,100% - 40px);margin-inline:auto}
+.zellij{height:9px;background:repeating-linear-gradient(135deg,#0e7a6b 0 22px,var(--gold) 22px 30px,#c2571a 30px 38px,var(--navy) 38px 52px)}
+header{background:linear-gradient(200deg,#164a8f,var(--navy) 45%,var(--deep));color:#fff;overflow:hidden}
+nav{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding-block:16px}
+nav b{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;margin-inline-end:auto}
+nav b img{width:42px}
+nav a{text-decoration:none;padding:9px 2px}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.hero{text-align:center;padding-top:clamp(20px,4vw,52px)}
+h1{font-size:clamp(38px,6.4vw,72px);font-weight:800;line-height:1.25}
+.hero p{max-width:36em;margin:12px auto 26px;font-size:19px;color:#dce6f5}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:8px 28px;border-radius:14px;font-weight:800;font-size:18px;text-decoration:none;background:var(--gold);color:var(--deep)}
+.btn:hover{filter:brightness(1.07)}
+.btn.w{background:var(--green);color:#fff}
+.btn.o{background:none;color:inherit;border:2px solid currentColor}
+.btn svg{width:22px;height:22px;flex:none}
+.hero small{display:block;margin:14px 0 clamp(26px,4vw,44px);font-size:15px;color:#c3d1e6}
+.shot{border-radius:16px 16px 0 0;box-shadow:0 -6px 60px #0007;width:min(1080px,100%);margin-inline:auto}
+section{padding-block:clamp(48px,7vw,88px)}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.row+.row{margin-top:clamp(40px,6vw,76px)}
+.row:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.row:nth-child(even)>div{order:2}.vid .row>div{order:0}
+.row p{margin-top:10px;color:var(--soft)}
+.row img{border-radius:14px;border:1px solid #d9dde4}
+.more{background:var(--paper)}
+.more ul{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px}
+.more li p{color:var(--soft);font-size:16px}
+.vid{background:var(--deep);color:#fff}
+.vid .row{grid-template-columns:minmax(0,7fr) minmax(0,4fr);align-items:start;margin-top:26px}
+#player{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;position:relative}
+#player iframe,#player img{width:100%;height:100%;border:0;object-fit:cover}
+#soon{position:absolute;inset:auto 0 0;padding:12px 18px;background:#081b38ee;text-align:center;font-weight:700}
+#ch{list-style:none;padding:0;columns:1}
+#ch button{all:unset;box-sizing:border-box;display:flex;gap:14px;width:100%;min-height:40px;align-items:center;padding:3px 10px;border-radius:8px;cursor:pointer;font-size:16px}
+#ch button:hover{background:#ffffff1a}
+#ch button:focus-visible{outline:3px solid var(--gold)}
+#ch button:disabled{cursor:default;background:none}
+#ch time{color:var(--gold);font-weight:700;width:3em;direction:ltr;text-align:end}
+.steps{padding:0;margin:26px 0 0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}
+.steps li{counter-increment:s}
+.steps h3::before{content:counter(s) ". "}
+.steps p{color:var(--soft)}
+.note{margin-top:34px;padding:20px 24px;border-radius:14px;background:#fdf3d8;color:#533c05}
+.note b{display:block;font-size:18px}
+details{border-bottom:1px solid #d5d0c2;padding:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:13px 0}
+details p{padding-bottom:16px;color:var(--soft);max-width:44em}
+.end{background:var(--navy);color:#fff;text-align:center}
+.end p{margin:8px 0 24px;color:#dce6f5}
+footer{background:var(--deep);color:#b9c7dc;font-size:15px;padding-block:22px}
+footer .in{display:flex;gap:6px 26px;flex-wrap:wrap;justify-content:space-between}
+code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;font-size:13px}
+@media(max-width:820px){.row,.row:nth-child(even),.vid .row{grid-template-columns:minmax(0,1fr)}.row:nth-child(even)>div{order:0}.more ul,.steps{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:560px){nav a{font-size:15px}nav{gap:0 20px}nav b{width:100%}.btn{width:100%}.hero img.shot{width:165%;max-width:none;margin-inline:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="zellij"></div>
+<div class="in">
+<nav><b><img src="img/logo.png" alt="" width="42" height="42">وراق برو</b><a href="#what">شنو كيدير</a><a href="#video">الشرح</a><a href="#install">التثبيت</a><a href="#contact">التواصل</a></nav>
+<div class="hero">
+<h1>شحال ربحتي اليوم؟</h1>
+<p>وراق برو برنامج للمكتبات والوراقات: كيقرا العداد ديال المكينات، وكيحسب شحال دخل، وشحال خرج، وشحال بقا ليك صافي.</p>
+<div class="btns">
+<a class="btn" href="WaraqPro-Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>حمل البرنامج</a>
+<a class="btn o" href="#video">تفرج فالشرح</a>
+</div>
+<small>تجربة فابور 7 أيام · ويندوز 10 و 11 (64 بت) · 6 ميغا · النسخة 2.0.0</small>
+<img class="shot" src="img/dashboard.webp" width="1920" height="952" alt="لوحة القيادة: عدد الصفحات، والمداخيل، والمصاريف، والربح الصافي ديال اليوم">
+</div>
+</div>
+</header>
+<main>
+<section id="what"><div class="in">
+<div class="row"><div><h2>كيقرا المكينات بوحدو</h2><p>المكينات اللي فالشبكة وعندها SNMP خدام، البرنامج كيقرا العداد ديالها بوحدو، واخا الطبعة تكون من بيسي آخر. وطابعات USB كيشوفهم من الويندوز.</p></div><img loading="lazy" src="img/machines.webp" width="1440" height="714" alt="صفحة المكينات: العداد ديال كل مكينة"></div>
+<div class="row"><div><h2>كل خدمة مسجلة بالثمن ديالها</h2><p>الوقت، والمكينة، والقياس، واللون، والمدخول. كاين غلط فشي سطر؟ صححو من بلاصتو، والحسابات كيتبدلو بوحدهم.</p></div><img loading="lazy" src="img/log.webp" width="1440" height="714" alt="سجل الطباعة"></div>
+<div class="row"><div><h2>شحال عطاك كل طونير</h2><p>إمتى درتيه، وشحال من ورقة طبع، وشحال ربحتي منو من بعد الثمن ديالو.</p></div><img loading="lazy" src="img/toner.webp" width="1440" height="714" alt="عداد الطونير والحبر"></div>
+<div class="row"><div><h2>فين مشات الفلوس</h2><p>الورق، والطونير، والإصلاحات، والكراء والضو. كلشي كيتنقص من المداخيل، واللي بقا هو الربح ديالك.</p></div><img loading="lazy" src="img/profit.webp" width="1440" height="714" alt="صفحة الأرباح: المداخيل والمصاريف بالتفصيل"></div>
+</div></section>
+<section class="more"><div class="in">
+<h2>وزيد عليها</h2>
+<ul>
+<li><h3>التراسور</h3><p>الرولو بالميتر، والمداخيل ديال A0 وA1 وA2.</p></li>
+<li><h3>الصور وبطاقات PVC</h3><p>كل خدمة بالثمن ديالها، من طابعات Epson.</p></li>
+<li><h3>السكان</h3><p>على مكينات Konica، حتى السكان محسوب.</p></li>
+<li><h3>الأعطال والصيانة</h3><p>سجل الإصلاحات، ودليل ديال الأكواد ديال الأعطال.</p></li>
+<li><h3>نسخة احتياطية</h3><p>فالكمبيوتر، وحتى ف Google Drive إلا بغيتي.</p></li>
+<li><h3>«كيفاش تحسب»</h3><p>ضغطة على الزر، والبرنامج كيشرح ليك منين جا الرقم.</p></li>
+</ul>
+</div></section>
+<section class="vid" id="video"><div class="in">
+<h2>شرح البرنامج كامل بالدارجة</h2>
+<div class="row">
+<div id="player"><img src="img/cover.jpg" width="1280" height="720" alt="شرح وراق برو"><div id="soon">الفيديو قريب غادي يكون هنا وف يوتيوب</div></div>
+<ol id="ch"></ol>
+</div></div></section>
+<section id="install"><div class="in">
+<h2>كيفاش تثبتو</h2>
+<ol class="steps">
+<li><h3>حمل الملف</h3><p>ضغط على «حمل البرنامج»، ومن بعد حل <code>WaraqPro-Setup.exe</code>.</p></li>
+<li><h3>كتب معلومات المحل</h3><p>السمية، والمكينات، والأثمنة ديالك. غير ربعة ديال الخطوات.</p></li>
+<li><h3>خليه خدام</h3><p>البرنامج كيبقى حدا الساعة ديال الويندوز وكيسجل كل خدمة.</p></li>
+</ol>
+<div class="note"><b>بانت ليك «Windows protected your PC»؟</b>الويندوز كيبينها حيت البرنامج مازال ما عندوش توقيع رقمي. تأكد بلي حملتيه من هاد الصفحة، ومن بعد ضغط على <bdi>More info</bdi>، وعاد <bdi>Run anyway</bdi>.</div>
+</div></section>
+<section class="more"><div class="in">
+<h2>أسئلة كيتعاودو</h2>
+<details><summary>شنو كيوقع من بعد 7 أيام؟</summary><p>البرنامج كيطلب كود التفعيل. صيفط لينا رقم الكمبيوتر اللي كيبان ليك فالشاشة، وغادي نجاوبوك بالثمن وبالكود. المعطيات ديالك كيبقاو كيف ما هما.</p></details>
+<details><summary>واش المكينة ديالي كتخدم معاه؟</summary><p>البرنامج مجرب على Konica Minolta وCanon وRicoh وEpson. المكينات الأخرى اللي عندها SNMP يقدرو يخدمو حتى هما: جرب فابور، وشوف واش العداد كيتقرا.</p></details>
+<details><summary>فين كيتحفظو المعطيات ديالي؟</summary><p>فالكمبيوتر ديالك. وإلا شعلتي النسخة ف Google Drive، كتمشي حتى للحساب ديالك تما.</p></details>
+<details><summary>خاص الأنترنت؟</summary><p>الحساب والقراية ديال المكينات خدامين بلا أنترنت. الأنترنت كتحتاجها للتحميل والتثبيت، والنسخة ف Google Drive، والتشخيص بالذكاء الاصطناعي.</p></details>
+<details><summary>كيفاش ندير التحديث؟</summary><p>حمل النسخة الجديدة من هنا وثبتها فوق القديمة. المعطيات والتفعيل كيبقاو.</p></details>
+</div></section>
+<section class="end" id="contact"><div class="in">
+<h2>عندك سؤال؟ صيفط لينا</h2>
+<p>واتساب <bdi dir="ltr">0702419492</bdi> · إيميل <bdi>meissour@gmail.com</bdi></p>
+<div class="btns"><a class="btn w" href="https://wa.me/212702419492?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B3%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D9%88%D8%B1%D8%A7%D9%82%20%D8%A8%D8%B1%D9%88" target="_blank" rel="noopener">واتساب</a><a class="btn" href="WaraqPro-Setup.exe" download>حمل البرنامج</a></div>
+</div></section>
+</main>
+<footer><div class="in"><span>© وراق برو. جميع الحقوق محفوظة. الأرقام اللي فالتصاور غير للمثال.</span><span>SHA-256: <code>9f1447e16182996bf41abfa74c5579ec2b2f3a27c5c12d2d95bb78bf752e943a</code></span></div></footer>
+<script>
+{
+// الرقم ديال الفيديو ف يوتيوب: اللي كيجي من بعد watch?v=
+const VIDEO = '';
+const chapters = [['0:00','وراق برو'],['0:38','أول تشغيل'],['1:22','نظرة على البرنامج'],['1:53','المكينات'],['2:38','الأثمنة والحسابات'],['3:38','لوحة القيادة'],['4:14','سجل الطباعة'],['4:37','الطونير والحبر'],['5:18','التراسور'],['5:43','الصور والبطاقات والسكان'],['6:12','الأرباح'],['6:40','الأعطال والمساعدة'],['7:07','حفظ المعطيات'],['7:34','الخلفية والتفعيل'],['8:09','خمسة ديال النصائح']];
+const play = (s, auto) => {
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${VIDEO}?rel=0&start=${s}${auto ? '&autoplay=1' : ''}`;
+  f.title = 'شرح وراق برو'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  document.getElementById('player').replaceChildren(f);
+};
+for (const [t, name] of chapters) {
+  const li = document.createElement('li'), b = document.createElement('button'), time = document.createElement('time');
+  time.textContent = t; b.append(time, name); b.disabled = !VIDEO;
+  const [m, s] = t.split(':').map(Number);
+  b.onclick = () => play(m * 60 + s, true);
+  li.append(b); document.getElementById('ch').append(li);
+}
+if (VIDEO) play(0, false);
+}
+</script>
+</body>
+</html>
